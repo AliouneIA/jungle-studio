@@ -114,6 +114,7 @@ export default function SlideEditor({ slides, onSave, onClose }: SlideEditorProp
   const currentSlideIndexRef = useRef(currentSlideIndex)
   const editorClipboardRef = useRef<any>(null)
   const editorClipboardStyleRef = useRef<any>(null)
+  const clipboardSlideRef = useRef<Slide | null>(null)
   const historyRef = useRef<string[]>([])
   const historyIndexRef = useRef(-1)
   const isBatchOperation = useRef(false)
@@ -134,6 +135,10 @@ export default function SlideEditor({ slides, onSave, onClose }: SlideEditorProp
   useEffect(() => {
     editorClipboardStyleRef.current = editorClipboardStyle
   }, [editorClipboardStyle])
+
+  useEffect(() => {
+    clipboardSlideRef.current = clipboardSlide
+  }, [clipboardSlide])
 
   useEffect(() => {
     historyRef.current = history
@@ -190,9 +195,10 @@ export default function SlideEditor({ slides, onSave, onClose }: SlideEditorProp
   }
 
   const pasteSlide = (index: number) => {
-    if (!clipboardSlide) return
+    const clip = clipboardSlideRef.current
+    if (!clip) return
     saveCurrentSlide() // Sauvegarder avant de changer
-    const newSlide: Slide = JSON.parse(JSON.stringify(clipboardSlide))
+    const newSlide: Slide = JSON.parse(JSON.stringify(clip))
     newSlide.id = Date.now().toString()
     const newSlides = [...editingSlidesRef.current]
     newSlides.splice(index + 1, 0, newSlide)
@@ -532,12 +538,12 @@ export default function SlideEditor({ slides, onSave, onClose }: SlideEditorProp
         e.preventDefault()
         duplicateSelected(e)
       }
-      if (e.ctrlKey && e.key.toLowerCase() === 'c') { e.preventDefault(); copySelected(); }
-      if (e.ctrlKey && e.key.toLowerCase() === 'v') { e.preventDefault(); pasteFromClipboard(); }
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'c') { e.preventDefault(); copySlide(currentSlideIndexRef.current); }
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'v') { e.preventDefault(); pasteSlide(currentSlideIndexRef.current); }
-      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'c') { e.preventDefault(); copyStyle(); }
-      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'v') { e.preventDefault(); pasteStyle(); }
+      if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'c') { e.preventDefault(); copySelected(); }
+      if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'v') { e.preventDefault(); pasteFromClipboard(); }
+      if (e.ctrlKey && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'c') { e.preventDefault(); copySlide(currentSlideIndexRef.current); }
+      if (e.ctrlKey && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'v') { e.preventDefault(); pasteSlide(currentSlideIndexRef.current); }
+      if (e.ctrlKey && e.altKey && !e.shiftKey && e.key.toLowerCase() === 'c') { e.preventDefault(); copyStyle(); }
+      if (e.ctrlKey && e.altKey && !e.shiftKey && e.key.toLowerCase() === 'v') { e.preventDefault(); pasteStyle(); }
     }
     window.addEventListener('keydown', handleKeyDown)
 
