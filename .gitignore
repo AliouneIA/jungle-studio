@@ -76,6 +76,11 @@ out/
 supabase/.temp/
 supabase/.branches/
 
-# Outils IA / IDE (si tu ne veux pas les versionner)
-.claude/
+# Outils IA / IDE : on versionne seulement le partageable de .claude/
+# (commandes /handoff et /reprise, hook, settings.json), pas les réglages perso
+.claude/*
+!.claude/commands/
+!.claude/hooks/
+!.claude/settings.json
+!.claude/handoff-template.md
 
