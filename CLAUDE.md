@@ -1,5 +1,7 @@
 # Jungle Studio — Instructions pour Claude
 
+**Langue : réponds TOUJOURS en français** (chat, explications, plans, résumés, commentaires de code). Seuls les noms de variables/fonctions et les messages de commit restent en anglais.
+
 Règles projet de référence (à respecter) :
 - `directives/project_rules.md` — sécurité, Supabase, ordre de travail
 - `.agent/rules/langue.md` — réponses en français, commits en anglais
