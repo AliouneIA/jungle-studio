@@ -79,3 +79,6 @@ supabase/.branches/
 # Outils IA / IDE (si tu ne veux pas les versionner)
 .claude/
 
+
+# brag video working files (frames, node_modules)
+brag-output/work/
