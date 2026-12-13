@@ -77,5 +77,6 @@ supabase/.temp/
 supabase/.branches/
 
 # Outils IA / IDE (si tu ne veux pas les versionner)
-.claude/
+.claude/settings.local.json
+CLAUDE.local.md
 
